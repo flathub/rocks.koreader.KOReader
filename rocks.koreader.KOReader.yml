@@ -1,13 +1,15 @@
 app-id: rocks.koreader.KOReader
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: koreader
 separate-locales: false
 
 finish-args:
   # For game controller access.
-  - --device=all
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
   - --share=ipc
   - --share=network
   - --socket=wayland
@@ -45,9 +47,9 @@ modules:
 
     sources:
       - type: file
-        only-arches: [x86_64]
         url: https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-linux-x86_64-v2026.07.1.tar.xz
         sha256: 299aadb28147a25e9432ced1214ea444a4184393b5ae97cf42402c8a61b1a1b0
+        only-arches: [x86_64]
         dest-filename: koreader.tar.xz
         x-checker-data:
           type: json
@@ -58,10 +60,10 @@ modules:
           is-main-source: true
 
       - type: file
-        only-arches: [aarch64]
         url: https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-linux-arm64-v2026.07.1.tar.xz
         sha256: 68b399a99a88bf3f036f5e8b67d043215a28e11d375cf0823900aef7b1523a0b
         dest-filename: koreader.tar.xz
+        only-arches: [aarch64]
         x-checker-data:
           type: json
           url: https://api.github.com/repos/koreader/koreader/releases/latest
